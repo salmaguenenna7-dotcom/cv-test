@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Salma Guenanna — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e17;--card:#131c2e;--card-2:#172038;--border:rgba(255,255,255,.08);
+    --text:#e8eefc;--muted:#93a1b8;--accent:#38bdf8;--accent-2:#a78bfa;--accent-3:#34d399;
+    --grad:linear-gradient(135deg,#38bdf8 0%,#a78bfa 50%,#34d399 100%);
+    --shadow:0 20px 50px -20px rgba(0,0,0,.7);--radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+  .bg-orbs{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;animation:float 18s ease-in-out infinite}
+  .orb.o1{width:520px;height:520px;background:#38bdf8;top:-180px;left:-120px}
+  .orb.o2{width:480px;height:480px;background:#a78bfa;bottom:-160px;right:-120px;animation-delay:-6s}
+  .orb.o3{width:380px;height:380px;background:#34d399;top:40%;left:55%;animation-delay:-12s}
+  @keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-50px) scale(1.1)}66%{transform:translate(-30px,30px) scale(.95)}}
+  .grid-overlay{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:100;transition:all .35s ease;padding:18px 0}
+  header.scrolled{padding:10px 0;background:rgba(10,14,23,.78);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+  .nav{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+  .logo{font-weight:800;font-size:1.15rem;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+  .logo-badge{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;color:#0a0e17;font-weight:800;font-size:.95rem}
+  .nav-links{display:flex;gap:6px;align-items:center}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500;padding:8px 14px;border-radius:10px;transition:all .25s ease}
+  .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.06)}
+  .nav-cta{background:var(--grad);color:#0a0e17 !important;font-weight:700 !important;padding:9px 18px !important;border-radius:10px}
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(56,189,248,.35)}
+  .menu-btn{display:none;background:none;border:1px solid var(--border);color:var(--text);width:42px;height:42px;border-radius:10px;cursor:pointer;font-size:1.2rem}
+
+  .hero{min-height:100vh;display:flex;align-items:center;padding:120px 24px 80px;position:relative}
+  .hero-inner{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+  .status{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);color:var(--accent-3);font-size:.8rem;font-weight:600;margin-bottom:22px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent-3);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.3)}}
+  .hero h1{font-size:clamp(2.4rem,5.5vw,4rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:18px}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .typing-wrap{font-family:'JetBrains Mono',monospace;font-size:clamp(.95rem,2vw,1.15rem);color:var(--accent);margin-bottom:22px;min-height:1.6em}
+  .cursor{display:inline-block;width:2px;height:1.1em;background:var(--accent);vertical-align:middle;animation:blink 1s step-end infinite}
+  @keyframes blink{50%{opacity:0}}
+  .hero p.lead{color:var(--muted);font-size:1.05rem;max-width:540px;margin-bottom:32px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:12px;font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer;border:none;transition:all .25s ease;font-family:inherit}
+  .btn-primary{background:var(--grad);color:#0a0e17}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(56,189,248,.35)}
+  .btn-ghost{background:rgba(255,255,255,.05);color:var(--text);border:1px solid var(--border)}
+  .btn-ghost:hover{background:rgba(255,255,255,.1);transform:translateY(-3px)}
+  .hero-stats{display:flex;gap:34px;flex-wrap:wrap}
+  .stat-num{font-size:1.7rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .stat-label{font-size:.8rem;color:var(--muted)}
+
+  .profile-card{background:linear-gradient(160deg,var(--card-2),var(--card));border:1px solid var(--border);border-radius:24px;padding:34px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .profile-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad)}
+  .avatar{width:96px;height:96px;border-radius:24px;background:var(--grad);display:grid;place-items:center;font-size:2rem;font-weight:800;color:#0a0e17;margin-bottom:20px;box-shadow:0 12px 30px rgba(56,189,248,.3)}
+  .profile-card h3{font-size:1.4rem;font-weight:700;margin-bottom:4px}
+  .profile-card .role{color:var(--accent);font-size:.9rem;font-weight:600;margin-bottom:20px}
+  .info-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);font-size:.9rem;color:var(--muted)}
+  .info-row:last-child{border-bottom:none}
+  .info-row svg{flex-shrink:0;color:var(--accent)}
+  .info-row a{color:var(--text);text-decoration:none}
+  .info-row a:hover{color:var(--accent)}
+
+  section{padding:100px 24px;position:relative}
+  .container{max-width:1200px;margin:0 auto}
+  .section-head{text-align:center;margin-bottom:60px}
+  .section-tag{display:inline-block;padding:5px 14px;border-radius:999px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.25);color:var(--accent);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+  .section-head h2{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+  .section-head p{color:var(--muted);max-width:600px;margin:0 auto}
+
+  /* Reveal : visible par défaut si JS désactivé */
+  .reveal{opacity:0;transform:translateY(36px);transition:all .8s cubic-bezier(.2,.8,.2,1)}
+  .reveal.visible{opacity:1;transform:none}
+
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:30px;transition:all .3s ease}
+  .card:hover{border-color:rgba(56,189,248,.35);transform:translateY(-5px);box-shadow:0 20px 40px -20px rgba(56,189,248,.25)}
+  .card h3{font-size:1.15rem;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+  .card p{color:var(--muted);font-size:.94rem}
+  .icon-box{width:40px;height:40px;border-radius:11px;background:rgba(56,189,248,.12);display:grid;place-items:center;color:var(--accent);flex-shrink:0}
+
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+  .skill-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px;transition:all .3s ease}
+  .skill-card:hover{border-color:rgba(167,139,250,.4);transform:translateY(-5px)}
+  .skill-card h4{margin-bottom:16px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+  .chip{display:inline-block;padding:6px 13px;margin:4px 4px 0 0;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--border);font-size:.82rem;color:var(--muted);transition:all .25s ease}
+  .chip:hover{background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.4);color:var(--accent)}
+
+  .lang-item{margin-bottom:16px}
+  .lang-item:last-child{margin-bottom:0}
+  .lang-top{display:flex;justify-content:space-between;font-size:.87rem;margin-bottom:7px}
+  .lang-top span:last-child{color:var(--muted);font-size:.8rem}
+  .bar{height:7px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+  .bar-fill{height:100%;border-radius:99px;background:var(--grad);width:0;transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+
+  .timeline{position:relative;max-width:860px;margin:0 auto;padding-left:34px}
+  .timeline::before{content:'';position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--accent),var(--accent-2),transparent)}
+  .tl-item{position:relative;padding-bottom:38px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-dot{position:absolute;left:-34px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);box-shadow:0 0 0 5px rgba(56,189,248,.12)}
+  .tl-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px 26px;transition:all .3s ease}
+  .tl-card:hover{border-color:rgba(56,189,248,.35);transform:translateX(6px)}
+  .tl-date{display:inline-block;font-size:.76rem;font-weight:700;color:var(--accent);background:rgba(56,189,248,.1);padding:4px 11px;border-radius:999px;margin-bottom:10px}
+  .tl-card h3{font-size:1.12rem;margin-bottom:3px}
+  .tl-org{color:var(--muted);font-size:.88rem;margin-bottom:12px;font-weight:500}
+  .tl-card ul{list-style:none;padding:0}
+  .tl-card ul li{color:var(--muted);font-size:.9rem;padding-left:20px;position:relative;margin-bottom:7px}
+  .tl-card ul li::before{content:'▹';position:absolute;left:0;color:var(--accent)}
+
+  .contact-wrap{background:linear-gradient(160deg,var(--card-2),var(--card));border:1px solid var(--border);border-radius:24px;padding:56px 40px;text-align:center;position:relative;overflow:hidden}
+  .contact-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad)}
+  .contact-wrap h2{font-size:clamp(1.7rem,3.5vw,2.3rem);margin-bottom:12px;font-weight:800}
+  .contact-wrap p{color:var(--muted);max-width:520px;margin:0 auto 32px}
+  .contact-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+  footer{padding:34px 24px;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:.85rem}
+  footer a{color:var(--accent);text-decoration:none}
+
+  .to-top{position:fixed;bottom:28px;right:28px;width:48px;height:48px;border-radius:14px;background:var(--grad);color:#0a0e17;border:none;cursor:pointer;display:grid;place-items:center;font-size:1.2rem;opacity:0;visibility:hidden;transform:translateY(14px);transition:all .3s ease;z-index:90;box-shadow:0 10px 30px rgba(56,189,248,.35)}
+  .to-top.show{opacity:1;visibility:visible;transform:none}
+  .to-top:hover{transform:translateY(-4px)}
+
+  @media(max-width:900px){.hero-inner{grid-template-columns:1fr;gap:48px}.profile-card{max-width:460px}.about-grid{grid-template-columns:1fr}}
+  @media(max-width:720px){
+    .nav-links{position:absolute;top:70px;right:24px;left:24px;background:rgba(17,24,39,.97);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:16px;padding:14px;flex-direction:column;align-items:stretch;gap:4px;opacity:0;visibility:hidden;transform:translateY(-10px);transition:all .3s ease;box-shadow:var(--shadow)}
+    .nav-links.open{opacity:1;visibility:visible;transform:none}
+    .nav-links a{padding:11px 14px}
+    .menu-btn{display:grid;place-items:center}
+    section{padding:70px 20px}
+    .contact-wrap{padding:40px 22px}
+    .hero{padding:110px 20px 60px}
+    .hero-stats{gap:24px}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-orbs">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+</div>
+<div class="grid-overlay"></div>
+
+<header id="header">
+  <nav class="nav">
+    <a href="#hero" class="logo"><span class="logo-badge">SG</span> Salma Guenanna</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">À propos</a>
+      <a href="#skills">Compétences</a>
+      <a href="#experience">Parcours</a>
+      <a href="#contact" class="nav-cta">Me contacter</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+  </nav>
+</header>
+
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="status"><span class="dot"></span> Disponible pour un stage / projet</span>
+      <h1>Salma <span class="grad-text">Guenanna</span></h1>
+      <div class="typing-wrap"><span id="typed"></span><span class="cursor"></span></div>
+      <p class="lead">
+        Étudiante en <strong>Systèmes Embarqués &amp; IoT</strong> à l'ISITCOM Sousse,
+        passionnée par le développement logiciel, l'innovation technologique
+        et la gestion de projets. J'aime transformer des idées en solutions concrètes.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Me contacter</a>
+        <a href="https://www.linkedin.com/in/salma-guenanna-486827427" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num" data-count="3">0</div><div class="stat-label">Langues parlées</div></div>
+        <div><div class="stat-num" data-count="2028">0</div><div class="stat-label">Diplôme prévu</div></div>
+        <div><div class="stat-num" data-count="5">0</div><div class="stat-label">Compétences clés</div></div>
+      </div>
+    </div>
+
+    <aside class="profile-card">
+      <div class="avatar">SG</div>
+      <h3>Salma Guenanna</h3>
+      <div class="role">Étudiante Ingénieure · Systèmes Embarqués &amp; IoT</div>
+      <div class="info-row">📍 Monastir, Tunisie</div>
+      <div class="info-row">📞 <a href="tel:28074453">28 074 453</a></div>
+      <div class="info-row">✉️ <a href="mailto:salmaguenenna7@icloud.com">salmaguenenna7@icloud.com</a></div>
+      <div class="info-row">🎓 ISITCOM Sousse · 2025 – 2028</div>
+    </aside>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">À propos</span>
+      <h2>Qui suis-je ?</h2>
+      <p>Une étudiante curieuse, motivée et orientée résultats.</p>
+    </div>
+    <div class="about-grid">
+      <div class="card reveal">
+        <h3>🧭 Mon parcours</h3>
+        <p>Actuellement en formation en <strong>Systèmes Embarqués &amp; IoT</strong> à l'ISITCOM Sousse (2025 – 2028), je développe des compétences solides en programmation, électronique embarquée et gestion de projets technologiques.</p>
+      </div>
+      <div class="card reveal">
+        <h3>✨ Mes atouts</h3>
+        <p>Rigoureuse, autonome et dotée d'un excellent esprit d'équipe, je m'adapte rapidement aux nouveaux environnements techniques et j'aime résoudre des problèmes concrets.</p>
+      </div>
+      <div class="card reveal">
+        <h3>🎯 Ce que je recherche</h3>
+        <p>Des <strong>stages</strong>, <strong>projets académiques</strong> ou <strong>collaborations</strong> dans l'IoT, le développement logiciel embarqué et la gestion de projets tech.</p>
+      </div>
+      <div class="card reveal">
+        <h3>🚀 En dehors des cours</h3>
+        <p>Impliquée dans la <strong>communauté Google Club</strong> de l'ISITCOM comme responsable de projet événementiel, j'organise des activités tech pour les étudiants.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">Compétences</span>
+      <h2>Ce que je maîtrise</h2>
+      <p>Compétences techniques, transversales et linguistiques.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <h4>💻 Compétences techniques</h4>
+        <span class="chip">Systèmes informatiques</span>
+        <span class="chip">Systèmes Embarqués</span>
+        <span class="chip">IoT</span>
+        <span class="chip">Développement logiciel</span>
+        <span class="chip">Tests &amp; optimisation</span>
+      </div>
+      <div class="skill-card reveal">
+        <h4>📋 Compétences transversales</h4>
+        <span class="chip">Gestion de projet</span>
+        <span class="chip">Travail d'équipe</span>
+        <span class="chip">Résolution de problèmes</span>
+        <span class="chip">Communication</span>
+        <span class="chip">Organisation d'événements</span>
+      </div>
+      <div class="skill-card reveal">
+        <h4>🌐 Langues</h4>
+        <div class="lang-item">
+          <div class="lang-top"><span>Arabe</span><span>Natif / Bilingue</span></div>
+          <div class="bar"><div class="bar-fill" data-width="100%"></div></div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-top"><span>Français</span><span>Professionnel</span></div>
+          <div class="bar"><div class="bar-fill" data-width="85%"></div></div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-top"><span>Anglais</span><span>Professionnel</span></div>
+          <div class="bar"><div class="bar-fill" data-width="82%"></div></div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-top"><span>Allemand</span><span>Élémentaire</span></div>
+          <div class="bar"><div class="bar-fill" data-width="35%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">Parcours</span>
+      <h2>Expérience &amp; Formation</h2>
+      <p>Mon chemin académique et professionnel.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <span class="tl-date">Déc. 2025 – Présent</span>
+          <h3>Responsable de projet d'événements</h3>
+          <div class="tl-org">ISITCOM Google Club</div>
+          <ul>
+            <li>Organisation et coordination d'événements tech pour les étudiants.</li>
+            <li>Gestion d'équipe et planification des activités.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <span class="tl-date">Juin 2026 – Juil. 2026</span>
+          <h3>Stagiaire</h3>
+          <div class="tl-org">Sartex Group · Tunisie</div>
+          <ul>
+            <li>Participation au développement et à l'amélioration d'applications informatiques.</li>
+            <li>Collaboration avec l'équipe technique pour concevoir et tester des solutions.</li>
+            <li>Résolution de problèmes techniques et optimisation des performances.</li>
+            <li>Expérience pratique en développement logiciel, travail d'équipe et gestion de projet.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <span class="tl-date">Sept. 2025 – Juin 2028</span>
+          <h3>Systèmes Embarqués &amp; IoT</h3>
+          <div class="tl-org">Institut Supérieur d'Informatique et de Technologie de Communication de Sousse</div>
+          <ul>
+            <li>Formation en informatique, électronique embarquée et IoT.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact-wrap reveal">
+      <span class="section-tag">Contact</span>
+      <h2>Travaillons ensemble</h2>
+      <p>Une opportunité, une question ou envie de collaborer ? N'hésitez pas à me contacter.</p>
+      <div class="contact-links">
+        <a href="mailto:salmaguenenna7@icloud.com" class="btn btn-primary">✉️ Envoyer un email</a>
+        <a href="tel:28074453" class="btn btn-ghost">📞 28 074 453</a>
+        <a href="https://www.linkedin.com/in/salma-guenanna-486827427" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> Salma Guenanna — Portfolio personnel. Fait avec ❤️
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Retour en haut">↑</button>
+
+<script>
+  /* ===== NAVBAR SCROLL ===== */
+  const header = document.getElementById('header');
+  const toTop  = document.getElementById('toTop');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 30);
+    toTop.classList.toggle('show', window.scrollY > 500);
+  });
+  toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+  /* ===== MENU MOBILE ===== */
+  const menuBtn  = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => navLinks.classList.remove('open'))
+  );
+
+  /* ===== ANNÉE FOOTER ===== */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ===== TEXTE ANIMÉ (TYPING) ===== */
+  const words = [
+    "Étudiante en Systèmes Embarqués & IoT",
+    "Passionnée par le développement logiciel",
+    "Responsable de projet événementiel",
+    "Future ingénieure en IoT"
+  ];
+  const typedEl = document.getElementById('typed');
+  let wi = 0, ci = 0, deleting = false;
+
+  function typeEffect(){
+    const word = words[wi];
+    if(!deleting){
+      typedEl.textContent = word.slice(0, ++ci);
+      if(ci === word.length){ deleting = true; return setTimeout(typeEffect, 1600); }
+    } else {
+      typedEl.textContent = word.slice(0, --ci);
+      if(ci === 0){ deleting = false; wi = (wi + 1) % words.length; }
+    }
+    setTimeout(typeEffect, deleting ? 45 : 90);
+  }
+  typeEffect();
+
+  /* ===== COMPTEURS (STATS) ===== */
+  function animateCount(el){
+    const target = +el.dataset.count;
+    const duration = 1400;
+    const start = performance.now();
+    function step(now){
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target);
+      if(progress < 1) requestAnimationFrame(step);
+      else el.textContent = target;
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ===== REVEAL ON SCROLL + BARRES DE LANGUES + COMPTEURS ===== */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(!entry.isIntersecting) return;
+      const el = entry.target;
+
+      el.classList.add('visible');
+
+      // Barres de langues dans cette carte
+      el.querySelectorAll('.bar-fill').forEach(bar => {
+        bar.style.width = bar.dataset.width;
+      });
+
+      // Compteurs
+      el.querySelectorAll('.stat-num[data-count]').forEach(animateCount);
+
+      observer.unobserve(el);
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Les stats du hero ne sont pas dans .reveal → on les déclenche au chargement
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.stat-num[data-count]').forEach(animateCount);
+  });
+</script>
+</body>
+</html>
